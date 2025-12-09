@@ -14,5 +14,6 @@ async function bootstrap() {
     },
   );
   await app.listen();
+  console.log(`Order microservices running on port 4001`);
 }
 void bootstrap();

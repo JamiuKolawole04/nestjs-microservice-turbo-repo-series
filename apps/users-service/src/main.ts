@@ -9,10 +9,11 @@ async function bootstrap() {
     {
       transport: Transport.TCP,
       options: {
-        port: 4001,
+        port: 4003,
       },
     },
   );
   await app.listen();
+  console.log(`User microservices running on port 4003`);
 }
 void bootstrap();
