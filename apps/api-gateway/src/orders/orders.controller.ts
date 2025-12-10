@@ -7,8 +7,10 @@ import { MICROSERVICE_CLIENTS } from '../constants';
 export class OrdersController {
   constructor(
     @Inject(MICROSERVICE_CLIENTS.ORDERS_SERVICE)
-    private orderServiceClient: ClientProxy,
+    private readonly orderServiceClient: ClientProxy,
   ) {}
   @Post()
-  createOrder(@Body() order: any) {}
+  createOrder(@Body() order: any) {
+    return this.orderServiceClient.send('create_order', order);
+  }
 }
