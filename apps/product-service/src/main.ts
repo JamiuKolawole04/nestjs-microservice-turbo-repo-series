@@ -20,6 +20,8 @@ async function bootstrap() {
       },
     });
   await Promise.all([tcpMicroservice.listen(), redisMicroservice.listen()]);
-  console.log(`Product microservices running on port 4002`);
+  console.log(
+    `Product microservices running on port 4002, listening to redis event`,
+  );
 }
 void bootstrap();
