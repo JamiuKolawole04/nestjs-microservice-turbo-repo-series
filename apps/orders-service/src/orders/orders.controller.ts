@@ -18,6 +18,7 @@ export class OrdersController {
     });
 
     this.productRedisClient.emit('order.created', order);
-    return { message: 'Order Created', order };
+    // return { message: 'Order Created', order };
+    return this.productRedisClient.send('get_product', {});
   }
 }
